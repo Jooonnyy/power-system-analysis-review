@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="电力系统分析（I）七天交互式复习：讲解、计算训练、错题记录与成绩导出。">
+  <title>电力系统分析（I）七天冲刺</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark">⚡</span>
+      <span><strong>电力系统分析（I）</strong><small>七天交互式冲刺</small></span>
+    </a>
+    <nav class="top-actions" aria-label="主要操作">
+      <button class="ghost" id="printBtn" type="button">打印公式页</button>
+      <button class="ghost" id="exportBtnTop" type="button">导出成绩</button>
+      <a class="button-link" href="#report">查看成绩单</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">闭卷考试 · 2027年1月7日下午</p>
+        <h1>不背97页，<br>只练能换分的骨架。</h1>
+        <p class="hero-text">每天先看懂一条主线，再独立做题。网站会保存你的<strong>第一次答案</strong>、信心程度和错题标签；完成后导出成绩单发给 Muse，我再按薄弱点出针对性题目。</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#study">开始第1天</a>
+          <a class="secondary-link" href="#how">怎么使用</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="复习进度">
+        <div class="countdown"><span id="daysLeft">--</span><small>天到考试</small></div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>总完成度</span><strong id="overallPct">0%</strong></div>
+          <div class="progress" role="progressbar" aria-label="总完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallProgress"><span id="overallBar"></span></div>
+          <p id="overallText">尚未开始。先完成第1天的标幺制训练。</p>
+        </div>
+        <div class="mini-stats">
+          <div><strong id="answeredCount">0</strong><span>已答题</span></div>
+          <div><strong id="firstAccuracy">--</strong><span>首次正确率</span></div>
+          <div><strong id="wrongCount">0</strong><span>待攻克</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="route" aria-label="课程主线">
+      <span>元件等值电路</span><b>→</b><span>标幺值统一</span><b>→</b><span>节点矩阵 / 序网络</span><b>→</b><span>三相短路</span><b>→</b><span>不对称短路</span>
+    </section>
+
+    <section id="how" class="how card">
+      <div>
+        <p class="eyebrow">使用方法</p>
+        <h2>学一节，立刻验一节</h2>
+      </div>
+      <ol>
+        <li><strong>先独立算：</strong>不要先看解析；第一次答案会被记录，方便准确评估。</li>
+        <li><strong>标信心：</strong>猜的、半懂、能独立完成，分别选1、3、5分。</li>
+        <li><strong>看解析后重做：</strong>重试不会覆盖首次成绩，但会记录你是否已经修正。</li>
+        <li><strong>导出回传：</strong>在成绩单复制摘要或下载JSON，发回当前对话。</li>
+      </ol>
+      <p class="notice">资料优先级：老师复习PPT &gt; 本站整理 &gt; Notion作业。Notion首页提醒6.5题解有误，本站第5天已按“分源计算冲击电流”的原则改写训练。</p>
+    </section>
+
+    <section id="study" class="study-layout">
+      <aside class="day-nav card" aria-label="七天目录">
+        <p class="eyebrow">七天路线</p>
+        <div id="dayNav"></div>
+        <div class="nav-note">
+          <strong>节奏建议</strong>
+          <p>每天4–6小时：讲解40分钟，例题60分钟，独立训练90分钟，错题重做30分钟。</p>
+        </div>
+      </aside>
+      <article class="day-content card" id="dayContent"></article>
+    </section>
+
+    <section class="tools card" aria-labelledby="toolsTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">交互工具</p><h2 id="toolsTitle">三个计算器，边改边理解</h2></div>
+        <p>计算器只帮你验算。考试时仍要写出公式、基准和单位。</p>
+      </div>
+      <div class="tool-grid">
+        <form class="tool" id="puTool">
+          <h3>1. 标幺值换算</h3>
+          <label>基准容量 S<sub>B</sub> (MVA)<input name="sb" type="number" step="any" value="100"></label>
+          <label>基准线电压 U<sub>B</sub> (kV)<input name="ub" type="number" step="any" value="115"></label>
+          <label>设备容量 S<sub>N</sub> (MVA)<input name="sn" type="number" step="any" value="50"></label>
+          <label>设备电抗 x<sub>N</sub>（标幺）<input name="xn" type="number" step="any" value="0.105"></label>
+          <label>线路电抗 (Ω)<input name="xohm" type="number" step="any" value="40"></label>
+          <output id="puOut"></output>
+        </form>
+
+        <form class="tool" id="threeTool">
+          <h3>2. 三相短路与冲击电流</h3>
+          <label>等值电势 E（标幺）<input name="e" type="number" step="any" value="1.05"></label>
+          <label>等值电抗 X（标幺）<input name="x" type="number" step="any" value="0.27"></label>
+          <label>基准电流 I<sub>B</sub> (kA)<input name="ib" type="number" step="any" value="0.502"></label>
+          <label>冲击系数 k<sub>im</sub><input name="kim" type="number" step="any" value="1.8"></label>
+          <output id="threeOut"></output>
+        </form>
+
+        <form class="tool" id="seqTool">
+          <h3>3. 不对称短路序电流</h3>
+          <label>故障类型
+            <select name="type">
+              <option value="single">单相接地 f(1)</option>
+              <option value="two">两相短路 f(2)</option>
+              <option value="twoGround">两相接地 f(1,1)</option>
+              <option value="three">三相短路 f(3)</option>
+            </select>
+          </label>
+          <label>故障前电压 V<sub>f(0)</sub><input name="v" type="number" step="any" value="1"></label>
+          <label>X<sub>ff(1)</sub><input name="x1" type="number" step="any" value="0.3"></label>
+          <label>X<sub>ff(2)</sub><input name="x2" type="number" step="any" value="0.3"></label>
+          <label>X<sub>ff(0)</sub><input name="x0" type="number" step="any" value="0.6"></label>
+          <output id="seqOut"></output>
+        </form>
+      </div>
+    </section>
+
+    <section id="report" class="report card">
+      <div class="section-head">
+        <div><p class="eyebrow">评估回传</p><h2>你的成绩单与薄弱点</h2></div>
+        <p>完成任意一天后，就可以先导出给我评估，不必等七天全部做完。</p>
+      </div>
+      <div id="masteryGrid" class="mastery-grid"></div>
+      <div class="report-grid">
+        <div>
+          <h3>错题与低信心题</h3>
+          <div id="wrongList" class="wrong-list"><p class="muted">暂无记录。</p></div>
+        </div>
+        <div>
+          <h3>发给 Muse 的摘要</h3>
+          <textarea id="summaryText" rows="12" readonly></textarea>
+          <div class="report-actions">
+            <button class="primary" id="copySummary" type="button">复制评估摘要</button>
+            <button id="downloadJson" type="button">下载完整JSON</button>
+            <label class="import-label">导入进度<input id="importJson" type="file" accept="application/json"></label>
+            <button class="danger ghost" id="resetBtn" type="button">清空本机进度</button>
+          </div>
+          <p class="muted">进度只保存在当前浏览器 localStorage，不会自动上传。换设备前请先下载JSON。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="formula-sheet card" id="formulaSheet">
+      <p class="eyebrow">考前一页纸</p>
+      <h2>必须默写的公式</h2>
+      <div class="formula-grid">
+        <div><h3>标幺制</h3><p>I<sub>B</sub>=S<sub>B</sub>/(√3U<sub>B</sub>)</p><p>Z<sub>B</sub>=U<sub>B</sub>²/S<sub>B</sub></p><p>X<sub>*</sub>=x<sub>N</sub>(S<sub>B</sub>/S<sub>N</sub>)(U<sub>N</sub>/U<sub>B</sub>)²</p><p>平均电压法近似：X<sub>*</sub>≈x<sub>N</sub>S<sub>B</sub>/S<sub>N</sub></p><p>X<sub>L*</sub>=xl·S<sub>B</sub>/U<sub>B</sub>²</p></div>
+        <div><h3>节点方程</h3><p><strong>I = YU</strong>，Y<sub>ii</sub>=Σ连接导纳</p><p>Y<sub>ik</sub>=−y<sub>ik</sub>（无直连为0）</p><p><strong>U = ZI</strong>，Z<sub>ii</sub>为自阻抗</p><p>I<sub>f</sub>=V<sub>f(0)</sub>/(Z<sub>ff</sub>+z<sub>f</sub>)</p></div>
+        <div><h3>发电机</h3><p>Ė<sub>Q</sub>=U̇+jx<sub>q</sub>İ（相量式）</p><p>I<sub>d</sub>=I sin(δ+φ)（滞后）</p><p>|E<sub>q</sub>|=|E<sub>Q</sub>|+I<sub>d</sub>(x<sub>d</sub>−x<sub>q</sub>)（幅值）</p><p>x<sub>d</sub>″&lt;x<sub>d</sub>′&lt;x<sub>d</sub></p></div>
+        <div><h3>三相短路</h3><p>I″=E″/X<sub>Σ</sub>·I<sub>B</sub></p><p>i<sub>im</sub>=√2 k<sub>im</sub>I″（单源）</p><p>多源：i<sub>im</sub>=√2Σk<sub>im,j</sub>I″<sub>j</sub></p><p>S<sub>k</sub>=S<sub>B</sub>/X<sub>*</sub>（E=1）</p></div>
+        <div><h3>序网络</h3><p>z<sub>(1)</sub>=z<sub>(2)</sub>=z<sub>s</sub>−z<sub>m</sub></p><p>z<sub>(0)</sub>=z<sub>s</sub>+2z<sub>m</sub></p><p>中性点阻抗进入零序：3Z<sub>n</sub></p><p>入地电流=3I<sub>(0)</sub></p></div>
+        <div><h3>不对称短路</h3><p>f(1)：X<sub>Δ</sub>=X<sub>(2)</sub>+X<sub>(0)</sub></p><p>f(2)：X<sub>Δ</sub>=X<sub>(2)</sub></p><p>f(1,1)：X<sub>Δ</sub>=X<sub>(2)</sub>∥X<sub>(0)</sub></p><p>I<sub>(1)</sub>=V<sub>f(0)</sub>/[j(X<sub>(1)</sub>+X<sub>Δ</sub>)]</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>复习顺序：老师PPT定范围，本站练计算，Notion作业做变式。完成后把成绩单发回对话，Muse 会按错题标签继续出题。</p>
+    <p><a href="https://ricki-office.notion.site/41a332be065481d8b7f2f133bccc120c" target="_blank" rel="noreferrer">打开 Notion 课程笔记与作业</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
